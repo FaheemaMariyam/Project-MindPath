@@ -1,0 +1,226 @@
+{% extends 'temp/student_base.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counsellors</title>
+     <style>
+            body {
+                font-family: 'Arial', sans-serif;
+                background: linear-gradient(to right, #00416A, #E4E5E6);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                margin: 0;
+                padding: 150px;
+            }
+
+            .table-container {
+                width: 100%;
+                max-width: 1200px;
+                background: rgba(255, 255, 255, 0.97);
+                padding: 30px;
+                border-radius: 15px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            }
+
+            h2 {
+                text-align: center;
+                color: #002D62;
+                font-size: 2rem;
+                margin-bottom: 20px;
+                margin-top: 30px;
+            }
+
+            .view-table {
+                width: 100%;
+                border-collapse: collapse;
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            }
+
+            .view-table thead {
+                background-color: #00416A;
+                color: white;
+            }
+
+            .view-table th, .view-table td {
+                padding: 16px;
+                text-align: left;
+                font-size: 14px;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .view-table th {
+                font-weight: bold;
+                font-size: 16px;
+            }
+
+            .view-table tbody tr:hover {
+                background-color: #f7f7f7;
+            }
+
+            .view-table tbody tr:nth-child(even) {
+                background-color: #fafafa;
+            }
+
+            .action-links a {
+                text-decoration: none;
+                color: #00416A;
+                font-weight: bold;
+                margin-right: 10px;
+            }
+
+            .action-links a:hover {
+                text-decoration: underline;
+            }
+
+            @media (max-width: 768px) {
+                .table-container {
+                    padding: 20px;
+                }
+            }
+        </style>
+{#    <style>#}
+{#        /* Global Reset */#}
+{#        * {#}
+{#            margin: 0;#}
+{#            padding: 0;#}
+{#            box-sizing: border-box;#}
+{#        }#}
+{##}
+{#        body {#}
+{#            font-family: 'Helvetica Neue', Arial, sans-serif;#}
+{#            background-color: #f1f1f1; /* Light grey background */#}
+{#            color: #333;#}
+{#            padding: 40px;#}
+{#        }#}
+{##}
+{#        .table-container {#}
+{#            width: 100%;#}
+{#            max-width: 1200px;#}
+{#            margin: auto;#}
+{#            background-color: #fff;#}
+{#            padding: 30px;#}
+{#            border-radius: 10px;#}
+{#            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);#}
+{#            transition: box-shadow 0.3s ease-in-out;#}
+{#        }#}
+{##}
+{#        .table-container:hover {#}
+{#            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);#}
+{#        }#}
+{##}
+{#        h2 {#}
+{#            text-align: center;#}
+{#            color: #333;#}
+{#            font-size: 30px;#}
+{#            font-weight: 600;#}
+{#            margin-bottom: 30px;#}
+{#            letter-spacing: 0.5px;#}
+{#        }#}
+{##}
+{#        .view-table {#}
+{#            width: 100%;#}
+{#            border-collapse: collapse;#}
+{#            border-radius: 8px;#}
+{#            overflow: hidden;#}
+{#            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);#}
+{#        }#}
+{##}
+{#        .view-table thead {#}
+{#            background-color: #0066cc; /* Blue accent color */#}
+{#            color: #fff;#}
+{#        }#}
+{##}
+{#        .view-table th, .view-table td {#}
+{#            padding: 16px;#}
+{#            text-align: left;#}
+{#        }#}
+{##}
+{#        .view-table th {#}
+{#            font-weight: bold;#}
+{#            font-size: 16px;#}
+{#        }#}
+{##}
+{#        .view-table td {#}
+{#            font-size: 14px;#}
+{#            color: #555;#}
+{#        }#}
+{##}
+{#        .view-table tbody tr {#}
+{#            transition: background-color 0.3s ease;#}
+{#        }#}
+{##}
+{#        .view-table tbody tr:hover {#}
+{#            background-color: #f7f7f7; /* Light hover effect */#}
+{#        }#}
+{##}
+{#        .view-table tbody tr:nth-child(even) {#}
+{#            background-color: #fafafa;#}
+{#        }#}
+{##}
+{#        .view-table td {#}
+{#            border-bottom: 1px solid #ddd;#}
+{#        }#}
+{##}
+{#        /* Responsive Design */#}
+{#        @media (max-width: 768px) {#}
+{#            h2 {#}
+{#                font-size: 24px;#}
+{#            }#}
+{##}
+{#            .view-table th, .view-table td {#}
+{#                padding: 12px;#}
+{#            }#}
+{##}
+{#            .view-table td {#}
+{#                font-size: 12px;#}
+{#            }#}
+{##}
+{#            .table-container {#}
+{#                padding: 15px;#}
+{#            }#}
+{#        }#}
+{#    </style>#}
+</head>
+<body>
+<div>
+    <h2></h2>
+</div>
+ <div class="table-container">
+        <h2>COUNSELLORS</h2>
+        <table class="view-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Qualification</th>
+                    <th>Gender</th>
+                    <th>Age</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Experience</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in x %}
+                <tr>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.qualification }}</td>
+                    <td>{{ i.gender }}</td>
+                    <td>{{ i.age }}</td>
+                    <td>{{ i.email }}</td>
+                    <td>{{ i.phone }}</td>
+                    <td>{{ i.experience }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends 'temp/homebase.html' %}
+{% block base %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIN</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Background with a strong yet calming gradient */
+        body {
+            font-family: 'Garamond', sans-serif;
+            background: linear-gradient(to right, #00416A, #E4E5E6); /* Deep Teal to Soft Cyan */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 200px;
+        }
+
+        /* Login Form Styling */
+        .form-container {
+            background: rgba(255, 255, 255, 0.97);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #002D62;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #002D62;
+            padding-bottom: 10px;
+        }
+
+        /* Input Fields */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 40px;
+            border: 2px solid #bbb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            background: #F8F9FA;
+        }
+
+        .input-group input:focus {
+            border-color: #00416A;
+            outline: none;
+            box-shadow: 0 0 8px rgba(0, 65, 106, 0.5);
+        }
+
+        .input-group i {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: #00416A;
+        }
+
+        /* Submit Button */
+        input[type="submit"] {
+            background-color: #00416A;
+            color: white;
+            font-size: 1.2rem;
+            padding: 15px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #002D62;
+            transform: translateY(-2px);
+        }
+
+        /* Footer Links */
+        .form-footer {
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .form-footer a {
+            color: #00416A;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .form-footer a:hover {
+            color: #002D62;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 25px;
+                width: 90%;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="form-container">
+        <h2>LOGIN</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" name="un" required class="form-control" placeholder="Username" />
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="ps" required class="form-control" placeholder="Password" />
+            </div>
+            <div>
+                <input type="submit" value="Login" />
+            </div>
+        </form>
+    </div>
+</body>
+</html>
+{% endblock %}

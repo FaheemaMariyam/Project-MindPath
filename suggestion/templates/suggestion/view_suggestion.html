@@ -1,0 +1,106 @@
+{% extends 'temp/student_base.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suggestions</title>
+    <style>
+        /* Global Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #D8BFD8, #B3E5FC, #E1F5FE);
+            padding: 40px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #4A4A4A;
+            text-transform: uppercase;
+        }
+
+        .suggestion-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .suggestion-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            width: 320px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .suggestion-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .suggestion-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #37474F;
+        }
+
+        .suggestion-card p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #5C6BC0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .suggestion-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2></h2>
+<div class="container">
+    <h2></h2>
+
+<div class="container">
+    <h2>SUGGESTIONS</h2>
+    <div class="suggestion-list">
+        {% for i in x %}
+        <div class="suggestion-card">
+            <h3>{{ i.careerguide.username }}</h3>
+            <p><span class="highlight">Suggestion:</span> {{ i.suggestion }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,164 @@
+{% extends 'temp/admin_base.html' %}
+{% block base %}
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Manage CareerGuides</title>
+        <style>
+             body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #00416A, #E4E5E6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 50px;
+        }
+
+        .table-container {
+            width: 100%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            overflow-x: auto; /* Allows scrolling if content overflows */
+        }
+
+        h2 {
+            text-align: center;
+            color: #002D62;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            margin-top: 30px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        .view-table {
+            width: 100%;
+            min-width: 1000px; /* Ensures table does not shrink too much */
+            border-collapse: collapse;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .view-table thead {
+            background-color: #00416A;
+            color: white;
+        }
+
+        .view-table th, .view-table td {
+            padding: 16px;
+            text-align: left;
+            font-size: 14px;
+            border-bottom: 1px solid #ddd;
+            white-space: nowrap; /* Prevents text from wrapping */
+        }
+       .view-table td:last-child {
+    text-align: center; /* Centers the content */
+    vertical-align: middle; /* Aligns text in the middle */
+    white-space: nowrap; /* Prevents text wrapping */
+}
+
+        .view-table th {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .view-table tbody tr:hover {
+            background-color: #f7f7f7;
+        }
+
+        .view-table tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+       /* Fixing the Action Column */
+.view-table th:last-child, .view-table td:last-child {
+    text-align: center;
+    min-width: 100px; /* Reduce this value as needed */
+    width: 150px;
+}
+
+        .action-links {
+            display: flex;
+            justify-content: space-between;
+            gap: 5px;
+        }
+
+        .action-links a {
+            text-decoration: none;
+            color: #00416A;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .action-links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .table-container {
+                padding: 20px;
+            }
+
+            .action-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        </style>
+    </head>
+    <body>
+    <div>
+        <h2></h2>
+    </div>
+        <div class="table-container">
+            <h2>CAREERGUIDES</h2>
+            <table class="view-table">
+                <thead>
+                    <tr>
+                        <th>NAME</th>
+                        <th>QUALIFICATION</th>
+                        <th>GENDER</th>
+                        <th>AGE</th>
+                        <th>EMAIL</th>
+                        <th>PHONE</th>
+                        <th>EXPERIENCE</th>
+                        <th>CERTIFICATE</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in x %}
+                        <tr>
+                            <td>{{ i.name }}</td>
+                            <td>{{ i.qualification }}</td>
+                            <td>{{ i.gender }}</td>
+                            <td>{{ i.age }}</td>
+                            <td>{{ i.email }}</td>
+                            <td>{{ i.phone }}</td>
+                            <td>{{ i.experience }}</td>
+                            <td><a href="/static/{{ i.certificate }}"><img src="/static/{{ i.certificate }}" width="100" height="100"></a> </td>
+                          <td>{{ i.status }}</td>
+                            <td class="action-links">
+                                <a href="/careerguide/approve/{{ i.careerguide_id }}">Approve</a>
+                                <a href="/careerguide/reject/{{ i.careerguide_id }}" style="color: red;">Reject</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </body>
+    </html>
+{% endblock %}

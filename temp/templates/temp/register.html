@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        /* Center the container box */
+        .container-boxes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 40px auto;
+            padding: 20px;
+            max-width: 1200px;
+        }
+
+        /* Individual box styling */
+        .container-box {
+            flex: 1 1 30%;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            background-color: #ffffff;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .container-box h5 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .container-box p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .container-box a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #fff;
+            border-radius: 4px;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+        }
+
+        .btn-info {
+            background-color: #17a2b8;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 style="text-align: center;">Register</h1>
+    </header>
+
+    <!-- Container boxes for registration options -->
+    <div class="container-boxes">
+        <div class="container-box">
+            <h5>Students Registration</h5>
+            <p>Register as a student to access our platform.</p>
+            <a class="btn btn-primary" href="/student/register_student/">Register Student</a>
+        </div>
+        <div class="container-box">
+            <h5>Register Counsellor</h5>
+            <p>Join as a counsellor to assist students.</p>
+            <a class="btn btn-success" href="/counsellor/register_counsellor/">Register Counsellor</a>
+        </div>
+        <div class="container-box">
+            <h5>Register Career Guide</h5>
+            <p>Sign up as a career guide to mentor students.</p>
+            <a class="btn btn-info" href="/careerguide/register_careerguide/">Register Career Guide</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,272 @@
+{% extends 'temp/career_quide_base.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Job Details</title>
+{#    <style>#}
+{#        body {#}
+{#            font-family: 'Arial', sans-serif;#}
+{#            background: linear-gradient(135deg, #6a11cb, #2575fc); /* Gradient background */#}
+{#            margin: 0;#}
+{#            padding: 0;#}
+{#            display: flex;#}
+{#            justify-content: center;#}
+{#            align-items: center;#}
+{#            min-height: 100vh;#}
+{#        }#}
+{##}
+{#        .form-container {#}
+{#            max-width: 600px;#}
+{#            background-color: #ffffff;#}
+{#            padding: 30px;#}
+{#            margin: 20px;#}
+{#            border-radius: 10px;#}
+{#            box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.2); /* Subtle shadow */#}
+{#        }#}
+{##}
+{#        h2 {#}
+{#            color: #333333;#}
+{#            text-align: center;#}
+{#            font-size: 2.5rem;#}
+{#            margin-bottom: 20px;#}
+{#            font-family: 'Georgia', serif;#}
+{#            border-bottom: 3px solid #4a90e2; /* Blue underline */#}
+{#            padding-bottom: 10px;#}
+{#        }#}
+{##}
+{#        .form-group {#}
+{#            margin-bottom: 20px;#}
+{#        }#}
+{##}
+{#        label {#}
+{#            display: block;#}
+{#            font-size: 1.1rem;#}
+{#            color: #4a90e2; /* Blue color for labels */#}
+{#            margin-bottom: 8px;#}
+{#            font-weight: bold;#}
+{#        }#}
+{##}
+{#        input {#}
+{#            width: 100%;#}
+{#            padding: 15px;#}
+{#            margin-top: 5px;#}
+{#            border-radius: 8px;#}
+{#            font-size: 1rem;#}
+{#            border: 1px solid #ddd;#}
+{#            transition: all 0.3s ease;#}
+{#        }#}
+{##}
+{#        input[type="text"], input[type="email"], input[type="number"] {#}
+{#            background-color: #f9f9f9;#}
+{#        }#}
+{##}
+{#        input:focus {#}
+{#            border-color: #4a90e2;#}
+{#            outline: none;#}
+{#            background-color: #ffffff;#}
+{#        }#}
+{##}
+{#        input[type="submit"] {#}
+{#            background-color: #4a90e2;#}
+{#            color: white;#}
+{#            font-size: 1.2rem;#}
+{#            font-weight: bold;#}
+{#            cursor: pointer;#}
+{#            padding: 15px;#}
+{#            border-radius: 8px;#}
+{#            transition: background-color 0.3s ease, transform 0.2s ease;#}
+{#            border: none;#}
+{#        }#}
+{##}
+{#        input[type="submit"]:hover {#}
+{#            background-color: #3b7fd6;#}
+{#            transform: translateY(-2px); /* Button lift effect */#}
+{#        }#}
+{##}
+{#        input[type="submit"]:active {#}
+{#            transform: translateY(1px); /* Slight push down effect when clicked */#}
+{#        }#}
+{##}
+{#        @media (max-width: 768px) {#}
+{#            .form-container {#}
+{#                padding: 20px;#}
+{#                margin: 10px;#}
+{#            }#}
+{##}
+{#            h2 {#}
+{#                font-size: 2rem;#}
+{#            }#}
+{##}
+{#            input {#}
+{#                padding: 12px;#}
+{#            }#}
+{##}
+{#            input[type="submit"] {#}
+{#                padding: 12px;#}
+{#            }#}
+{#        }#}
+{#    </style>#}
+       <style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #e0e0e0, #c2c2c2); /* Subtle dark-neutral gradient */
+        margin: 0;
+        padding: 150;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .form-container {
+        max-width: 600px;
+        background-color: #ffffff;
+        padding: 40px;
+        margin: 20px;
+        border-radius: 12px; /* Smooth rounded edges */
+        box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.15); /* Slightly darker shadow */
+    }
+
+    h2 {
+        color: #2c2c2c;
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+        font-family: 'Georgia', serif;
+        {#border-bottom: 2px solid #5a5a5a; /* Darker underline */#}
+        padding-bottom: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        font-size: 1.1rem;
+        color: #4a4a4a; /* Dark neutral tone for labels */
+        margin-bottom: 8px;
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 15px;
+        margin-top: 5px;
+        border-radius: 10px; /* Smoothly rounded edges */
+        font-size: 1rem;
+        border: 1px solid #bbb; /* Slightly darker border for inputs */
+        background-color: #f5f5f5; /* Subtle gray background for inputs */
+        transition: all 0.3s ease;
+    }
+
+    input:focus {
+        border-color: #5a5a5a; /* Slightly darker border on focus */
+        outline: none;
+        background-color: #ffffff;
+        box-shadow: 0px 0px 8px rgba(90, 90, 90, 0.3); /* Darker glow effect */
+    }
+
+    input[type="submit"] {
+        background-color: #5a5a5a; /* Dark gray for the submit button */
+        color: white;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        border: none;
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #484848; /* Darker hover effect */
+        transform: translateY(-2px); /* Lift effect */
+    }
+
+    input[type="submit"]:active {
+        transform: translateY(1px); /* Push down on click */
+    }
+
+    @media (max-width: 768px) {
+        .form-container {
+            padding: 20px;
+            margin: 10px;
+        }
+
+        h2 {
+            font-size: 2rem;
+        }
+
+        input {
+            padding: 12px;
+        }
+
+        input[type="submit"] {
+            padding: 12px;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="form-container">
+{#        <h2>Add Job Details</h2>#}
+        <div class="form-header">
+            <h2></h2>
+        </div>
+        <div class="form-header">
+            <h2>JOB DETAILS</h2>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="job_name">Job Name</label>
+                <input type="text" name="un" id="job_name" required placeholder="Job Name" style="height: 60px;">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <input type="text" name="us" id="description" required placeholder="Description" style="height: 60px;">
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department</label>
+                <input type="text" name="uk" id="department" required placeholder="Department" style="height: 60px;">
+            </div>
+
+            <div class="form-group">
+                <label for="place">Place</label>
+                <input type="text" name="up" id="place" required placeholder="Place" style="height: 60px;">
+            </div>
+
+            <div class="form-group">
+                <label for="salary">Salary</label>
+                <input type="text" name="um" id="salary" required placeholder="Salary" style="height: 60px;">
+            </div>
+
+            <div class="form-group">
+                <label for="qualification">Qualification</label>
+                <input type="text" name="uj" id="qualification" required placeholder="Qualification" style="height: 60px;">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="text" name="uv" id="phone" required placeholder="Phone" pattern="[0-9]{10}" style="height: 60px;">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" name="uo" id="email" required placeholder="Email" style="height: 60px;">
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Submit">
+            </div>
+        </form>
+    </div>
+</body>
+</html>
+{% endblock %}

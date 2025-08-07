@@ -1,0 +1,233 @@
+
+{% extends 'temp/student_base.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upcoming Programs</title>
+    <style>
+        /* Global Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #D8BFD8, #B3E5FC, #E1F5FE);
+            padding: 40px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #4A4A4A;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .program-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            width: 320px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #37474F;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .card .highlight {
+            font-weight: bold;
+            color: #5C6BC0;
+        }
+
+        .card .date-time {
+            font-weight: bold;
+            color: #6d3a6d;
+            margin-top: 10px;
+        }
+
+        .join-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #0066cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .join-btn:hover {
+            background: #004999;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            justify-content: center;
+            align-items: center;
+            padding: 20px; /* Ensures spacing */
+            overflow-y: auto; /* Allows scrolling */
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            animation: scaleUp 0.3s ease-in-out;
+            max-height: 90vh; /* Prevents overflow */
+            overflow-y: auto; /* Enables scrolling inside */
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 22px;
+            cursor: pointer;
+            color: #5C6BC0;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.85); }
+            to { transform: scale(1); }
+        }
+
+        /* Prevent Background Scroll */
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Upcoming Programs</h2>
+    <div class="program-cards">
+        {% for i in x %}
+        <div class="card" onclick="openModal('{{ i.careerguide.username }}', '{{ i.program_name }}', `{{ i.description }}`, '{{ i.date }}', '{{ i.time }}', '{{ i.phone }}', '{{ i.email }}', '{{ i.link }}')">
+            <h3>{{ i.program_name }}</h3>
+            <p><span class="highlight">Career Guide:</span> {{ i.careerguide.username }}</p>
+            <p><span class="highlight">Click for more details</span></p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Popup Modal -->
+<div id="programModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h3 id="modalTitle"></h3>
+        <p><strong>Description:</strong> <span id="modalDescription"></span></p>
+        <p><strong>Career Guide:</strong> <span id="modalCareerGuide"></span></p>
+        <p><strong>Date:</strong> <span id="modalDate"></span></p>
+        <p><strong>Time:</strong> <span id="modalTime"></span></p>
+        <p><strong>Phone:</strong> <span id="modalPhone"></span></p>
+        <p><strong>Email:</strong> <a id="modalEmail" href=""></a></p>
+        <a id="modalJoin" class="join-btn" href="#" target="_blank">Join Now</a>
+    </div>
+</div>
+
+<script>
+    function openModal(guideName, programName, description, date, time, phone, email, link) {
+        document.getElementById("modalTitle").innerText = programName;
+        document.getElementById("modalDescription").innerText = description;
+        document.getElementById("modalCareerGuide").innerText = guideName;
+        document.getElementById("modalDate").innerText = date;
+        document.getElementById("modalTime").innerText = time;
+        document.getElementById("modalPhone").innerText = phone;
+        document.getElementById("modalEmail").innerText = email;
+        document.getElementById("modalEmail").href = "mailto:" + email;
+        document.getElementById("modalJoin").href = link;
+        document.getElementById("programModal").style.display = "flex";
+        document.body.classList.add("modal-open"); // Prevents background scrolling
+    }
+
+    function closeModal() {
+        document.getElementById("programModal").style.display = "none";
+        document.body.classList.remove("modal-open"); // Restores background scrolling
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        var modal = document.getElementById("programModal");
+        if (event.target === modal) {
+            closeModal();
+        }
+    };
+</script>
+
+</body>
+</html>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+

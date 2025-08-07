@@ -1,0 +1,125 @@
+{% extends 'temp/admin_base.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaints</title>
+    <style>
+        /* Global Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #D8BFD8, #B3E5FC, #E1F5FE);
+            padding: 40px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #4A4A4A;
+            text-transform: uppercase;
+        }
+
+        .complaint-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .complaint-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            width: 350px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .complaint-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .complaint-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #37474F;
+        }
+
+        .complaint-card p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #5C6BC0;
+        }
+
+        .reply-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 12px;
+            font-size: 14px;
+            color: #fff;
+            background-color: #007BFF;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .reply-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .complaint-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2></h2>
+<div class="container">
+    <h2></h2>
+<div class="container">
+    <h2>COMPLAINTS</h2>
+    <div class="complaint-list">
+        {% for i in x %}
+        <div class="complaint-card">
+            <h3><span class="highlight">Student:</span> {{ i.student.student_name }}</h3>
+            <p><span class="highlight">Complaint:</span> {{ i.complaint }}</p>
+            <p><span class="highlight">Date:</span> {{ i.date }}</p>
+            <p><span class="highlight">Time:</span> {{ i.time }}</p>
+            <p><span class="highlight">Reply:</span> {{ i.reply }}</p>
+            <a href="/complaint/post_replay/{{ i.complaint_id }}" class="reply-btn">Reply</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
+{% endblock %}

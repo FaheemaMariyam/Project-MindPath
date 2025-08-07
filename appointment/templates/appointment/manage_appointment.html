@@ -1,0 +1,143 @@
+{%  extends 'temp/counsellor_base.html' %}
+{%  block base %}
+<!DOCTYPE html>
+{#<html>#}
+{#<head>#}
+{#	<title></title>#}
+{#</head>#}
+{#<body>#}
+{#<center>#}
+{#	<h2>Manage appointment</h2>#}
+{#	<table border="1">#}
+     <html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+
+</head>
+<body>
+
+
+    <style>
+            body {
+                font-family: 'Arial', sans-serif;
+                background: linear-gradient(to right, #00416A, #E4E5E6);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                margin: 0;
+                padding: 150px;
+            }
+
+            .table-container {
+                width: 100%;
+                max-width: 1200px;
+                background: rgba(255, 255, 255, 0.97);
+                padding: 30px;
+                border-radius: 15px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            }
+
+            h2 {
+                text-align: center;
+                color: #002D62;
+                font-size: 2rem;
+                margin-bottom: 20px;
+                margin-top: 30px;
+            }
+
+            .view-table {
+                width: 100%;
+                border-collapse: collapse;
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            }
+
+            .view-table thead {
+                background-color: #00416A;
+                color: white;
+            }
+
+            .view-table th, .view-table td {
+                padding: 16px;
+                text-align: left;
+                font-size: 14px;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .view-table th {
+                font-weight: bold;
+                font-size: 16px;
+            }
+
+            .view-table tbody tr:hover {
+                background-color: #f7f7f7;
+            }
+
+            .view-table tbody tr:nth-child(even) {
+                background-color: #fafafa;
+            }
+
+            .action-links a {
+                text-decoration: none;
+                color: #00416A;
+                font-weight: bold;
+                margin-right: 10px;
+            }
+
+            .action-links a:hover {
+                text-decoration: underline;
+            }
+
+            @media (max-width: 768px) {
+                .table-container {
+                    padding: 20px;
+                }
+            }
+        </style>
+<center>
+<html>
+<head>
+	<title></title>
+</head>
+<body>
+<center>
+<div class="table-container">
+    <h2>MANAGE APPOINTMENT</h2>
+    <table class="view-table">
+        <thead>
+		<tr>
+						<th>Student </th>
+			
+			<th>Date</th>
+			<th>Time</th>
+			<th>Status</th>
+            <th>Action</th>
+             <th>Slot</th>
+
+		</tr>
+        </thead>
+         {% for i in x %}
+             <tbody>
+		<tr>
+			<td>{{ i.student.student_name }}</td>
+			<td>{{ i.date }}</td>
+			<td>{{ i.time }}</td>
+			<td>{{ i.status }}</td>
+			<td><a href="/appointment/ap/{{ i.appointment_id }}">Accept</a><br>
+				<a href="/appointment/rj/{{ i.appointment_id }}">Reject</a></td>
+			 <td>
+                        <a href="/appointment/add_slot_counsellor/{{ i.appointment_id}}">Slot</a>
+                </td>
+		</tr>
+             </tbody>
+         {% endfor %}
+	</table>
+</div>
+</center>
+</body>
+</html>
+{%  endblock %}

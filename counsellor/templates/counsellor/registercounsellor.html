@@ -1,0 +1,197 @@
+{% extends 'temp/homebase.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COUNSELLOR REGISTRATION</title>
+    <style>
+    .alert {
+        padding: 15px;
+        margin: 0 0 20px 0; /* Adjust margin to give space below the alert */
+        border-radius: 5px;
+        background-color: #ffffff; /* Red background for error messages */
+        color: #0f0afd; /* Dark red text color */
+        position: fixed; /* Fixes the alert box at the top */
+        top: 80px; /* Positions the alert at the very top */
+        left: 50%; /* Centers it horizontally */
+        transform: translateX(-50%); /* Ensures it's perfectly centered */
+        width: 100%; /* Makes the alert box span the full width of the page */
+        z-index: 9999; /* Ensure the alert box stays on top of other content */
+        text-align: center; /* Centers the text inside the alert box */
+    }
+
+    .alert.success {
+        background-color: #d4edda; /* Green background for success messages */
+        color: #155724; /* Dark green text color */
+    }
+</style>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #00416A, #E4E5E6); /* Updated to match login page */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 150px;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.97);
+            padding: 30px 40px;
+            width: 100%;
+            max-width: 700px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        h2 {
+            text-align: center;
+            color: #002D62;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            margin-top: 30px; /* Add this to push the headline down */
+        }
+
+        fieldset {
+            border: 2px solid #00416A;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #00416A;
+            padding: 0 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #bbb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background: #F8F9FA;
+        }
+
+        input:focus, select:focus {
+            border-color: #00416A;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 65, 106, 0.5);
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            background-color: #00416A;
+            color: white;
+            font-size: 1.2rem;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #002D62;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 20px;
+            }
+
+
+
+
+        }
+    </style>
+</head>
+<body>
+ <div>
+     <h2></h2>
+ </div>
+
+    <div class="form-container">
+        <h2>COUNSELLOR REGISTRATION</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <fieldset>
+                <legend>Personal Information</legend>
+                <label for="name">Name</label>
+                <input type="text" id="name" name="cd" placeholder="Enter your full name" required>
+
+                <label for="qualification">Qualification</label>
+                <input type="text" id="qualification" name="ps" placeholder="Enter your qualification" required>
+
+                <label for="place">Place</label>
+                <input type="text" id="place" name="cs" placeholder="Enter your place of residence" required>
+
+                <label for="gender">Gender</label>
+                <select id="gender" name="gen" required>
+                    <option value="" disabled selected>Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <label for="age">Age</label>
+                <input type="number" id="age" name="cr" min="1" max="120" placeholder="Enter your age" required>
+            </fieldset>
+
+            <fieldset>
+                <legend>Contact Information</legend>
+                <label for="phone">Phone Number</label>
+                <input type="text" id="phone" name="cm" inputmode="numeric" placeholder="Enter your phone number" pattern="[0-9]{10}"minlength="10" maxlength="10" title="Enter a valid 10-digit phone number" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="ch" placeholder="Enter your email address" required>
+            </fieldset>
+
+            <fieldset>
+                <legend>Professional Information</legend>
+                <label for="experience">Experience</label>
+                <input type="text" id="experience" name="cz" placeholder="Enter your experience" required>
+            </fieldset>
+
+            <fieldset>
+                <legend>Account Information</legend>
+                <label for="username">Username</label>
+                <input type="text" id="username" name="co" placeholder="Choose a username" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="cx" placeholder="Choose a password" required>
+            </fieldset>
+             <fieldset>
+                <legend>Certificate</legend>
+                <label for="certificate">Certificate</label>
+                <input type="file" id="certificate" name="im" placeholder="Choose a Certificate" required>
+
+
+            </fieldset>
+
+            <input type="submit" value="Register">
+        </form>
+    </div>
+    <script>
+        {% if msg %}
+            alert("{{ msg }}");
+        {% endif %}
+    </script>
+</body>
+</html>
+{% endblock %}

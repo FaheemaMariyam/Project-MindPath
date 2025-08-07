@@ -1,0 +1,144 @@
+{% extends 'temp/admin_base.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Students</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #00416A, #E4E5E6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 150px;
+        }
+
+        .table-container {
+            width: 100%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        h2 {
+            text-align: center;
+            color: #002D62;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            margin-top: 30px;
+        }
+
+        /* Ensures the table is scrollable if it exceeds the container width */
+        .table-wrapper {
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        .view-table {
+            width: 100%;
+            min-width: 800px; /* Ensures readability */
+            border-collapse: collapse;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .view-table thead {
+            background-color: #00416A;
+            color: white;
+        }
+
+        .view-table th, .view-table td {
+            padding: 16px;
+            text-align: left;
+            font-size: 14px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .view-table th {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .view-table tbody tr:hover {
+            background-color: #f7f7f7;
+        }
+
+        .view-table tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        .action-links a {
+            text-decoration: none;
+            color: #00416A;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .action-links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .table-container {
+                padding: 20px;
+            }
+            .view-table th, .view-table td {
+                padding: 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div>
+    <h2></h2>
+</div>
+    <div class="table-container">
+        <h2>STUDENTS</h2>
+        <div class="table-wrapper">
+            <table class="view-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Date of Birth</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Address</th>
+                        <th>Place</th>
+                        <th>PIN</th>
+                        <th>Gender</th>
+                        <th>Enrollment Date</th>
+                        <th>Qualification</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in x %}
+                    <tr>
+                        <td>{{ i.student_name }}</td>
+                        <td>{{ i.date_of_birth }}</td>
+                        <td>{{ i.phone }}</td>
+                        <td>{{ i.email }}</td>
+                        <td>{{ i.address }}</td>
+                        <td>{{ i.place }}</td>
+                        <td>{{ i.pin }}</td>
+                        <td>{{ i.gender }}</td>
+                        <td>{{ i.enrollment_date }}</td>
+                        <td>{{ i.qualification }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
+{% endblock %}

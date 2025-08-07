@@ -1,0 +1,204 @@
+{% extends 'temp/student_base.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details</title>
+    <style>
+        /* Global Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #D8BFD8, #B3E5FC, #E1F5FE); /* Calming gradient */
+            padding: 40px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #4A4A4A;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .job-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95); /* Soft white with transparency */
+            border-radius: 15px;
+            padding: 20px;
+            width: 320px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #37474F;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .card .highlight {
+            font-weight: bold;
+            color: #5C6BC0;
+        }
+
+        .card .salary {
+            font-weight: bold;
+            color: #6d3a6d;
+            margin-top: 10px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .modal-content {
+            background: white;
+            padding:5px;
+            border-radius: 12px;
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            animation: scaleUp 0.3s ease-in-out;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 22px;
+            cursor: pointer;
+            color: #5C6BC0;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.85); }
+            to { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2></h2>
+<div class="container">
+    <h2></h2>
+
+<div class="container">
+    <h2>Job Details</h2>
+    <div class="job-cards">
+        {% for i in x %}
+        <div class="card" onclick="openModal('{{ i.job_name }}', '{{ i.careerguide.username }}', '{{ i.salary }}', '{{ i.description }}', '{{ i.department }}', '{{ i.place }}', '{{ i.qualification }}', '{{ i.phone }}', '{{ i.email }}')">
+            <h3>{{ i.job_name }}</h3>
+{#            <p><span class="highlight">Career Guide:</span> {{ i.careerguide.username }}</p>#}
+{#            <p class="salary">Salary: {{ i.salary }}</p>#}
+            <p><span class="highlight">Click for more details</span></p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Popup Modal -->
+<div id="jobModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h3 id="modalTitle"></h3>
+        <p><strong>Career Guide:</strong> <span id="modalCareerGuide"></span></p>
+        <p><strong>Salary:</strong> <span id="modalSalary"></span></p>
+        <p><strong>Description:</strong> <span id="modalDescription"></span></p>
+        <p><strong>Department:</strong> <span id="modalDepartment"></span></p>
+        <p><strong>Place:</strong> <span id="modalPlace"></span></p>
+        <p><strong>Qualification:</strong> <span id="modalQualification"></span></p>
+        <p><strong>Phone:</strong> <span id="modalPhone"></span></p>
+        <p><strong>Email:</strong> <span id="modalEmail"></span></p>
+    </div>
+</div>
+
+<script>
+    function openModal(title, careerGuide, salary, description, department, place, qualification, phone, email) {
+        document.getElementById("modalTitle").innerText = title;
+        document.getElementById("modalCareerGuide").innerText = careerGuide;
+        document.getElementById("modalSalary").innerText = salary;
+        document.getElementById("modalDescription").innerText = description;
+        document.getElementById("modalDepartment").innerText = department;
+        document.getElementById("modalPlace").innerText = place;
+        document.getElementById("modalQualification").innerText = qualification;
+        document.getElementById("modalPhone").innerText = phone;
+        document.getElementById("modalEmail").innerText = email;
+        document.getElementById("jobModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("jobModal").style.display = "none";
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        var modal = document.getElementById("jobModal");
+        if (event.target === modal) {
+            closeModal();
+        }
+    };
+</script>
+
+</body>
+</html>
+{% endblock %}
