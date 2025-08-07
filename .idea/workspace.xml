@@ -398,8 +398,8 @@
       <file leaf-file-name="home.html" pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/temp/templates/temp/home.html">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="272">
-              <caret line="224" column="12" selection-start-line="224" selection-start-column="12" selection-end-line="224" selection-end-column="12" />
+            <state relative-caret-position="221">
+              <caret line="221" column="1" lean-forward="true" selection-start-line="221" selection-start-column="1" selection-end-line="221" selection-end-column="1" />
             </state>
           </provider>
         </entry>
@@ -552,24 +552,6 @@
             <path>
               <item name="mindpath" type="b2602c69:ProjectViewProjectNode" />
               <item name="mindpath" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="mindpath" type="b2602c69:ProjectViewProjectNode" />
-              <item name="mindpath" type="462c0819:PsiDirectoryNode" />
-              <item name="temp" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="mindpath" type="b2602c69:ProjectViewProjectNode" />
-              <item name="mindpath" type="462c0819:PsiDirectoryNode" />
-              <item name="temp" type="462c0819:PsiDirectoryNode" />
-              <item name="templates" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="mindpath" type="b2602c69:ProjectViewProjectNode" />
-              <item name="mindpath" type="462c0819:PsiDirectoryNode" />
-              <item name="temp" type="462c0819:PsiDirectoryNode" />
-              <item name="templates" type="462c0819:PsiDirectoryNode" />
-              <item name="temp" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="mindpath" type="b2602c69:ProjectViewProjectNode" />
@@ -1118,8 +1100,8 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/temp/templates/temp/home.html">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="272">
-          <caret line="224" column="12" selection-start-line="224" selection-start-column="12" selection-end-line="224" selection-end-column="12" />
+        <state relative-caret-position="221">
+          <caret line="221" column="1" lean-forward="true" selection-start-line="221" selection-start-column="1" selection-end-line="221" selection-end-column="1" />
         </state>
       </provider>
     </entry>
